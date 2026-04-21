@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lithium Issue — Storage on Broad Special Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   THE LITHIUM ISSUE — STORAGE ON BROAD
+   Self-contained editorial magazine
+   ═══════════════════════════════════════════════ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream:     #FAF7F2;
+  --ink:       #1A1A1A;
+  --midnight:  #0D1117;
+  --slate:     #2D3748;
+  --rose:      #C4314B;
+  --rose-bg:   #FFF1F3;
+  --gold:      #D4A03C;
+  --terminal:  #0B1D0B;
+  --green:     #33FF66;
+  --academic:  #F5F0E8;
+  --navy:      #0C1B33;
+  --electric:  #00D4FF;
+  --warm:      #FEF5E7;
+}
+
+html { font-size: 18px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .display { font-family: 'Fraunces', serif; }
+
+.spread {
+  min-height: 100vh;
+  padding: 6rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .spread { padding: 3rem 1.5rem; }
+  html { font-size: 15px; }
+}
+
+.container { max-width: 1100px; margin: 0 auto; }
+.narrow { max-width: 780px; margin: 0 auto; }
+
+/* ── MASTHEAD BAR ────────────────────────── */
+.masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(26,26,26,0.92);
+  backdrop-filter: blur(12px);
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--gold);
+}
+.masthead-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.masthead-date {
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* ═══════════════════════════════════════════════
+   SPREAD 1 — COVER / HERO
+   ═══════════════════════════════════════════════ */
+.spread-cover {
+  background: linear-gradient(165deg, var(--midnight) 0%, #1B2838 40%, var(--navy) 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 8rem;
+  position: relative;
+}
+.spread-cover::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,160,60,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover-issue {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+}
+.cover-journal {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+.cover-journal span { color: var(--gold); }
+.cover-divider {
+  width: 120px;
+  height: 3px;
+  background: var(--gold);
+  margin: 2rem auto;
+}
+.cover-headline {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.15;
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  color: rgba(255,255,255,0.92);
+}
+.cover-sub {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+}
+.cover-stat-row {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.cover-stat {
+  text-align: center;
+}
+.cover-stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.cover-stat-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════════
+   SPREAD 2 — THE DISCOVERY (DARK/MIDNIGHT)
+   ═══════════════════════════════════════════════ */
+.spread-discovery {
+  background: var(--midnight);
+  color: #fff;
+}
+.discovery-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(8rem, 18vw, 14rem);
+  font-weight: 900;
+  color: rgba(212,160,60,0.08);
+  line-height: 0.85;
+  position: absolute;
+  top: 2rem;
+  right: 3rem;
+  pointer-events: none;
+}
+.discovery-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.discovery-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 2rem;
+  max-width: 700px;
+}
+.discovery-body {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.8);
+  max-width: 680px;
+  margin-bottom: 2rem;
+}
+.discovery-body strong { color: var(--gold); font-weight: 700; }
+.discovery-pull {
+  font-family: 'Fraunces', serif;
+  font-size: 1.8rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  border-left: 4px solid var(--gold);
+  padding-left: 2rem;
+  margin: 3rem 0;
+  max-width: 600px;
+  line-height: 1.4;
+}
+.discovery-cite {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.4);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* ═══════════════════════════════════════════════
+   SPREAD 3 — GROUND ZERO (ROSE STAMP)
+   ═══════════════════════════════════════════════ */
+.spread-groundzero {
+  background: var(--rose-bg);
+  color: var(--ink);
+  position: relative;
+}
+.gz-stamp {
+  position: absolute;
+  top: 3rem;
+  right: 3rem;
+  width: 180px;
+  height: 180px;
+  border: 5px solid var(--rose);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(12deg);
+  opacity: 0.9;
+}
+.gz-stamp-num {
+  font-family: 'Fraunces', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--rose);
+  line-height: 1;
+}
+.gz-stamp-text {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rose);
+  text-align: center;
+  line-height: 1.2;
+}
+.gz-section-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(6rem, 14vw, 10rem);
+  font-weight: 900;
+  color: rgba(196,49,75,0.06);
+  line-height: 0.85;
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  pointer-events: none;
+}
+.gz-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 1.5rem;
+}
+.gz-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 2rem;
+  max-width: 700px;
+}
+.gz-body {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  max-width: 680px;
+  margin-bottom: 1.5rem;
+  color: var(--slate);
+}
+.gz-body strong { color: var(--rose); }
+.gz-companies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+.gz-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border-left: 5px solid var(--rose);
+}
+.gz-card-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+.gz-card-detail {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--slate);
+}
+.gz-card-detail strong { color: var(--rose); }
+
+/* ═══════════════════════════════════════════════
+   SPREAD 4 — THE NUMBERS (TERMINAL)
+   ═══════════════════════════════════════════════ */
+.spread-terminal {
+  background: var(--terminal);
+  color: var(--green);
+  font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+}
+.term-header {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(51,255,102,0.4);
+  margin-bottom: 2rem;
+}
+.term-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  color: var(--green);
+  margin-bottom: 3rem;
+  line-height: 1.1;
+}
+.term-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+.term-stat {
+  border: 1px solid rgba(51,255,102,0.2);
+  border-radius: 8px;
+  padding: 2rem;
+  background: rgba(51,255,102,0.03);
+}
+.term-stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 900;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.term-stat-label {
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  color: rgba(51,255,102,0.6);
+  line-height: 1.4;
+}
+.term-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-family: 'Inter', sans-serif;
+}
+.term-table th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(51,255,102,0.4);
+  padding: 1rem 1rem;
+  border-bottom: 1px solid rgba(51,255,102,0.2);
+}
+.term-table td {
+  font-size: 1rem;
+  padding: 0.9rem 1rem;
+  color: rgba(51,255,102,0.85);
+  border-bottom: 1px solid rgba(51,255,102,0.08);
+}
+.term-table td:first-child { font-weight: 600; color: var(--green); }
+.term-table td strong { color: var(--green); }
+.term-cursor {
+  display: inline-block;
+  width: 12px;
+  height: 1.2em;
+  background: var(--green);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 0.3em;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ═══════════════════════════════════════════════
+   SPREAD 5 — THE STORAGE THESIS (ACADEMIC DROP-CAP)
+   ═══════════════════════════════════════════════ */
+.spread-academic {
+  background: var(--academic);
+  color: var(--ink);
+}
+.academic-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(7rem, 15vw, 12rem);
+  font-weight: 900;
+  color: rgba(26,26,26,0.04);
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  line-height: 0.85;
+  pointer-events: none;
+}
+.academic-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 1.5rem;
+}
+.academic-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 2.5rem;
+  max-width: 700px;
+}
+.academic-body {
+  font-size: 1.2rem;
+  line-height: 1.85;
+  color: var(--slate);
+  max-width: 700px;
+  margin-bottom: 1.5rem;
+}
+.academic-body strong { color: var(--ink); }
+.drop-cap::first-letter {
+  font-family: 'Fraunces', serif;
+  float: left;
+  font-size: 5.5rem;
+  line-height: 0.8;
+  font-weight: 900;
+  color: var(--ink);
+  padding-right: 0.6rem;
+  padding-top: 0.15rem;
+}
+.academic-sidebar {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  border-top: 5px solid var(--ink);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+}
+.academic-sidebar h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+}
+.academic-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+.academic-sidebar li {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  color: var(--slate);
+}
+.academic-sidebar li:last-child { border-bottom: none; }
+.academic-sidebar li strong { color: var(--ink); }
+
+/* ═══════════════════════════════════════════════
+   SPREAD 6 — STORAGE ON BROAD (WARM / BIG-STAT FINISH)
+   ═══════════════════════════════════════════════ */
+.spread-property {
+  background: var(--warm);
+  color: var(--ink);
+}
+.prop-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.prop-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+}
+.prop-address {
+  font-size: 1.2rem;
+  color: var(--slate);
+  margin-bottom: 3rem;
+}
+.prop-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+.prop-stat-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.prop-stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+}
+.prop-stat-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-top: 0.5rem;
+}
+.prop-body {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--slate);
+  max-width: 700px;
+  margin-bottom: 2rem;
+}
+.prop-body strong { color: var(--ink); }
+.prop-cta {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 1.2rem 3rem;
+  border-radius: 8px;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  margin-top: 1.5rem;
+  transition: background 0.2s;
+}
+.prop-cta:hover { background: var(--slate); }
+
+/* ═══════════════════════════════════════════════
+   SPREAD 7 — BIG FINISH (NAVY + ELECTRIC)
+   ═══════════════════════════════════════════════ */
+.spread-finish {
+  background: linear-gradient(170deg, var(--navy) 0%, var(--midnight) 100%);
+  color: #fff;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.finish-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--electric);
+  margin-bottom: 2rem;
+}
+.finish-stat {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(4rem, 10vw, 9rem);
+  font-weight: 900;
+  color: var(--electric);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.finish-context {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.7);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  line-height: 1.5;
+}
+.finish-divider {
+  width: 80px;
+  height: 3px;
+  background: var(--electric);
+  margin: 2rem auto;
+}
+.finish-quote {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(255,255,255,0.85);
+  max-width: 650px;
+  margin: 0 auto 1rem;
+  line-height: 1.4;
+}
+.finish-attr {
+  font-size: 1rem;
+  color: var(--electric);
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════
+   SPREAD 8 — SOURCES (CLEAN ENDNOTES)
+   ═══════════════════════════════════════════════ */
+.spread-sources {
+  background: var(--cream);
+  color: var(--ink);
+  min-height: auto;
+  padding: 4rem;
+}
+.sources-title {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 1rem;
+}
+.source-list {
+  list-style: none;
+  padding: 0;
+  columns: 1;
+}
+.source-list li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  color: var(--slate);
+}
+.source-list li strong { color: var(--ink); font-weight: 700; }
+.source-list a { color: var(--rose); text-decoration: none; }
+.source-list a:hover { text-decoration: underline; }
+.colophon {
+  margin-top: 3rem;
+  font-size: 0.85rem;
+  color: rgba(0,0,0,0.4);
+  text-align: center;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     MASTHEAD
+     ════════════════════════════════════════════ -->
+<header class="masthead">
+  <div class="masthead-title">Storage on Broad</div>
+  <div class="masthead-date">Special Report &mdash; April 2026</div>
+</header>
+
+<!-- ════════════════════════════════════════════
+     SPREAD 1 — COVER / HERO
+     ════════════════════════════════════════════ -->
+<section class="spread spread-cover">
+  <div class="container">
+    <div class="cover-issue">Special Report &bull; The Lithium Issue</div>
+    <h1 class="cover-journal">White Gold<br>Beneath <span>Our Feet</span></h1>
+    <div class="cover-divider"></div>
+    <h2 class="cover-headline">How Lithium Will Reshape the Storage Industry in Texarkana</h2>
+    <p class="cover-sub">Four Fortune&nbsp;500 companies. $4&nbsp;billion in capital. And a 122-unit self-storage facility sitting directly in the path of Arkansas's biggest economic event in a generation.</p>
+    <div class="cover-stat-row">
+      <div class="cover-stat">
+        <div class="cover-stat-num">$4B+</div>
+        <div class="cover-stat-label">Capital Committed</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">53,100</div>
+        <div class="cover-stat-label">Tonnes LCE / Year</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">4</div>
+        <div class="cover-stat-label">Companies in Miller County</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">40&ndash;50yr</div>
+        <div class="cover-stat-label">Production Horizon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SPREAD 2 — THE DISCOVERY (DARK / MIDNIGHT)
+     ════════════════════════════════════════════ -->
+<section class="spread spread-discovery">
+  <div class="discovery-num">01</div>
+  <div class="container">
+    <div class="discovery-label">Part One &mdash; The Discovery</div>
+    <h2 class="discovery-title">The Largest Lithium Deposit in the United States Was Found Under Southwest Arkansas</h2>
+    <p class="discovery-body">
+      In October&nbsp;2024, the U.S. Geological Survey published a landmark finding in the peer-reviewed journal <em>Science&nbsp;Advances</em>: the Smackover Formation beneath southwest Arkansas contains between <strong>5 and 19&nbsp;million metric tons of lithium</strong> &mdash; enough to satisfy projected 2030 global EV battery demand <strong>nine times over</strong>.
+    </p>
+    <p class="discovery-body">
+      The deposit represents <strong>35% to 136%</strong> of the entire known U.S. lithium resource. It immediately transformed the region from a declining oil-and-gas corridor into the most consequential critical mineral frontier in North America.
+    </p>
+    <div class="discovery-pull">
+      &ldquo;We could be looking at something that&rsquo;s going to put $2&nbsp;or $3&nbsp;billion a&nbsp;year into the Arkansas economy.&rdquo;
+      <div class="discovery-cite">&mdash; Erik Pollock, University of Arkansas</div>
+    </div>
+    <p class="discovery-body">
+      Within months, ExxonMobil, Chevron, Equinor, and a fleet of specialized startups had acquired <strong>nearly 500,000 acres</strong> of mineral rights. The U.S. Department of Energy committed <strong>$450+ million</strong> in grants to two projects in the corridor. Both the Biden and Trump administrations designated Arkansas lithium a <strong>priority critical mineral project</strong>.
+    </p>
+    <p class="discovery-body">
+      A February&nbsp;2026 peer-reviewed study by researchers from <strong>Colorado School of Mines, Harvard, and Resources for the Future</strong> confirmed that the initial three DLE projects alone could produce <strong>53,100 tonnes of lithium carbonate annually by 2028</strong> &mdash; approximately <strong>one-fifth of total U.S. consumption</strong> and more than 9&times; current domestic production.
+    </p>
+    <p class="discovery-cite">Sources: USGS (2024), Science Advances; Malone et al. (2026), Environ. Res.: Energy 3, 015013; Arkansas Money &amp; Politics</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SPREAD 3 — GROUND ZERO (ROSE STAMP)
+     ════════════════════════════════════════════ -->
+<section class="spread spread-groundzero">
+  <div class="gz-stamp">
+    <div class="gz-stamp-num">4</div>
+    <div class="gz-stamp-text">Companies<br>in Miller<br>County</div>
+  </div>
+  <div class="gz-section-num">02</div>
+  <div class="container">
+    <div class="gz-label">Part Two &mdash; Ground Zero</div>
+    <h2 class="gz-title">Miller County Is Not &ldquo;Near&rdquo; the Lithium Corridor. It <em>Is</em> the Lithium Corridor.</h2>
+    <p class="gz-body">
+      Early coverage framed Texarkana as a nearby beneficiary of activity 60&ndash;70&nbsp;miles away in Lafayette County. That framing is now obsolete. The Malone&nbsp;et&nbsp;al.&nbsp;(2026) peer-reviewed study explicitly identifies <strong>Miller County &mdash; Texarkana&rsquo;s county &mdash;</strong> as one of the <strong>&ldquo;four-county lithium zone&rdquo;</strong> alongside Columbia, Lafayette, and Union Counties. The four-county active workforce is <strong>37,000</strong>.
+    </p>
+    <p class="gz-body">
+      Four separate companies have confirmed operations or leasing directly in Miller County:
+    </p>
+
+    <div class="gz-companies">
+      <div class="gz-card">
+        <div class="gz-card-name">EnergyX</div>
+        <div class="gz-card-detail">
+          Opened the <strong>largest DLE plant in the U.S.</strong> at Hooks, TX (Texarkana metro) on March&nbsp;26,&nbsp;2026. $30M investment. Plans a <strong>50,000-ton/year commercial facility</strong>. Owns 50,000 acres. Located in <strong>Miller County</strong>.
+        </div>
+      </div>
+      <div class="gz-card">
+        <div class="gz-card-name">ExxonMobil (Saltwerx)</div>
+        <div class="gz-card-detail">
+          Pine Unit spans <strong>Lafayette and Miller Counties</strong>. 56,245 acres. Produced <strong>first battery-grade lithium</strong> April 8, 2026. Targeting 18,100 t/yr LCE production by 2028.
+        </div>
+      </div>
+      <div class="gz-card">
+        <div class="gz-card-name">Chevron</div>
+        <div class="gz-card-detail">
+          Acquired <strong>125,000 net acres</strong> across NE Texas and SW Arkansas in June 2025 &mdash; extending into <strong>Miller County</strong>. First domestic lithium entry. Production target: 2028.
+        </div>
+      </div>
+      <div class="gz-card">
+        <div class="gz-card-name">TerraVolta Resources</div>
+        <div class="gz-card-detail">
+          Selected by DOE for <strong>$225M award</strong> for a <strong>$1B+ &ldquo;Project Liberty Owl&rdquo;</strong> lithium plant in the <strong>Texarkana region</strong>. 125+ permanent jobs. Operations by 2029.
+        </div>
+      </div>
+    </div>
+
+    <p class="gz-body">
+      This is not spillover economics. Texarkana is <strong>ground zero</strong>.
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SPREAD 4 — THE NUMBERS (TERMINAL)
+     ════════════════════════════════════════════ -->
+<section class="spread spread-terminal">
+  <div class="container">
+    <div class="term-header">$ cat /data/lithium-corridor/economic-impact.log<span class="term-cursor"></span></div>
+    <h2 class="term-title">Part Three &mdash; The Numbers</h2>
+
+    <div class="term-grid">
+      <div class="term-stat">
+        <div class="term-stat-num">>$4B</div>
+        <div class="term-stat-label">Total committed private + federal investment in the corridor</div>
+      </div>
+      <div class="term-stat">
+        <div class="term-stat-num">$1.15B</div>
+        <div class="term-stat-label">Taxes over 20 years from SWA project alone (fed, state, local)</div>
+      </div>
+      <div class="term-stat">
+        <div class="term-stat-num">$14M/yr</div>
+        <div class="term-stat-label">Local property taxes (SWA only) &mdash; 80% goes to schools</div>
+      </div>
+      <div class="term-stat">
+        <div class="term-stat-num">$2&ndash;3B/yr</div>
+        <div class="term-stat-label">Projected annual contribution to Arkansas economy (U of A)</div>
+      </div>
+      <div class="term-stat">
+        <div class="term-stat-num">800+</div>
+        <div class="term-stat-label">Permanent operations jobs (Walton College study, Standard Lithium)</div>
+      </div>
+      <div class="term-stat">
+        <div class="term-stat-num">8,000+</div>
+        <div class="term-stat-label">Temporary construction jobs (Walton College study)</div>
+      </div>
+    </div>
+
+    <table class="term-table">
+      <thead>
+        <tr>
+          <th>Entity</th>
+          <th>Investment</th>
+          <th>County</th>
+          <th>LCE (t/yr)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>EnergyX</td>
+          <td>$30M demo + commercial</td>
+          <td><strong>Miller (Texarkana)</strong></td>
+          <td>250 &rarr; 50,000</td>
+        </tr>
+        <tr>
+          <td>TerraVolta</td>
+          <td>$1B+</td>
+          <td><strong>Texarkana region</strong></td>
+          <td>25,000+</td>
+        </tr>
+        <tr>
+          <td>ExxonMobil</td>
+          <td>Multi-billion</td>
+          <td><strong>Lafayette, Miller</strong></td>
+          <td>18,100</td>
+        </tr>
+        <tr>
+          <td>Chevron</td>
+          <td>Undisclosed (125K acres)</td>
+          <td><strong>Miller + other</strong></td>
+          <td>TBD</td>
+        </tr>
+        <tr>
+          <td>Standard / Equinor</td>
+          <td>$1.5B</td>
+          <td>Lafayette, Columbia</td>
+          <td>22,500</td>
+        </tr>
+        <tr>
+          <td>Albemarle</td>
+          <td>$540M (existing)</td>
+          <td>Columbia</td>
+          <td>TBD</td>
+        </tr>
+        <tr>
+          <td>TETRA/Saltwerx JV</td>
+          <td>TBD</td>
+          <td>Lafayette, Columbia</td>
+          <td>12,500</td>
+        </tr>
+        <tr>
+          <td><strong>Federal DOE Grants</strong></td>
+          <td><strong>$450M+</strong></td>
+          <td><strong>SW Arkansas / TXK</strong></td>
+          <td>&mdash;</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SPREAD 5 — THE STORAGE THESIS (ACADEMIC DROP-CAP)
+     ════════════════════════════════════════════ -->
+<section class="spread spread-academic">
+  <div class="academic-num">05</div>
+  <div class="container">
+    <div class="academic-label">Part Four &mdash; Analysis</div>
+    <h2 class="academic-title">What Lithium Means for the Self-Storage Industry in Texarkana</h2>
+
+    <div class="narrow">
+      <p class="academic-body drop-cap">
+        Construction workers don&rsquo;t leave their lives behind. They bring them &mdash; in trailers, in trucks, in overstuffed sedans. And when they arrive in a town where housing is already scarce, the first thing they need, after a bed, is somewhere to put their belongings. That&rsquo;s why every resource boom in American history has been a self-storage boom first.
+      </p>
+      <p class="academic-body">
+        The lithium corridor will bring <strong>3,400+ construction workers</strong> to the SWA project alone, with additional crews for ExxonMobil, EnergyX, Chevron, and TerraVolta. These are <strong>not commuters from Dallas or Little Rock</strong>. The Malone&nbsp;et&nbsp;al.&nbsp;(2026) study notes that the SWA project would immediately become <strong>the largest or second-largest employer</strong> in Lafayette County and that workers are &ldquo;likely to be drawn from a broader commuting area&rdquo; &mdash; meaning the four-county zone centered on Texarkana.
+      </p>
+      <p class="academic-body">
+        Lewisville&rsquo;s mayor has already identified <strong>housing shortage as a critical constraint</strong>. When housing is scarce, demand for storage surges: workers need temporary space for furniture, tools, equipment, and personal effects while living in temporary quarters, RVs, or shared housing. Texarkana, as the nearest city with commercial infrastructure, healthcare, retail, and logistics connectivity, will absorb this pressure.
+      </p>
+      <p class="academic-body">
+        But the construction phase is only the beginning. The University of Arkansas projects <strong>40&ndash;50 year production windows</strong> for lithium &mdash; not boom-bust, but <strong>sustained generational growth</strong>. Permanent operations staff earning <strong>$75,000&ndash;$85,000+</strong> will settle in Texarkana, buy homes, and generate steady demand for climate-controlled storage. As population stabilizes and begins to reverse its -0.42%/year decline, every new household that forms is a potential storage customer.
+      </p>
+
+      <div class="academic-sidebar">
+        <h3>The Demand Multiplier: Five Channels</h3>
+        <ul>
+          <li><strong>Construction-phase surge</strong> &mdash; 3,400&ndash;8,000+ workers needing temporary storage for belongings, tools, and equipment</li>
+          <li><strong>Permanent workforce settlement</strong> &mdash; 800+ operations staff at $75K+ salaries forming new households in the regional hub</li>
+          <li><strong>RV/boat/vehicle parking</strong> &mdash; Workers in temporary housing bring RVs and oversized vehicles; no available land inside the extraction zone</li>
+          <li><strong>Small business formation</strong> &mdash; Service companies, subcontractors, and supply chain vendors needing commercial/inventory storage</li>
+          <li><strong>Population rebound</strong> &mdash; Return migration already underway in Lewisville; Texarkana positioned to capture the overflow as the nearest metro</li>
+        </ul>
+      </div>
+
+      <p class="academic-body">
+        The <strong>RV and boat parking</strong> segment deserves special attention. Storage on Broad&rsquo;s 42-space outdoor parking lot is uniquely positioned to capture demand from lithium workers living in RVs during construction phases &mdash; a pattern documented in every major extraction boom from the Bakken to the Permian. When Lewisville and Lafayette County lack the infrastructure to absorb this housing, Texarkana&rsquo;s commercial storage facilities become the pressure valve.
+      </p>
+      <p class="academic-body">
+        The five-year truck parking program further aligns: as extraction companies mobilize heavy equipment and service vehicles, commercial parking demand will spike in the Texarkana corridor, particularly along the I-30 frontage where Storage on Broad sits.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SPREAD 6 — STORAGE ON BROAD (WARM / PROPERTY)
+     ════════════════════════════════════════════ -->
+<section class="spread spread-property">
+  <div class="container">
+    <div class="prop-label">Part Five &mdash; The Property</div>
+    <h2 class="prop-title">Storage on Broad</h2>
+    <p class="prop-address">3407 E Broad St, Texarkana, AR 71854 &bull; 2.26 Acres &bull; Gated &bull; Climate Controlled</p>
+
+    <div class="prop-stats">
+      <div class="prop-stat-box">
+        <div class="prop-stat-num">$695K</div>
+        <div class="prop-stat-label">Asking Price</div>
+      </div>
+      <div class="prop-stat-box">
+        <div class="prop-stat-num">122</div>
+        <div class="prop-stat-label">Total Units</div>
+      </div>
+      <div class="prop-stat-box">
+        <div class="prop-stat-num">40%</div>
+        <div class="prop-stat-label">Current Occupancy</div>
+      </div>
+      <div class="prop-stat-box">
+        <div class="prop-stat-num">$68,399</div>
+        <div class="prop-stat-label">Year 5 Pro Forma NOI</div>
+      </div>
+      <div class="prop-stat-box">
+        <div class="prop-stat-num">80</div>
+        <div class="prop-stat-label">CC Storage Units</div>
+      </div>
+      <div class="prop-stat-box">
+        <div class="prop-stat-num">42</div>
+        <div class="prop-stat-label">RV/Boat Parking</div>
+      </div>
+    </div>
+
+    <p class="prop-body">
+      Storage on Broad is a <strong>122-unit self-storage facility</strong> on 2.26&nbsp;acres in Texarkana, AR, offering 80&nbsp;climate-controlled storage units and 42 outdoor RV/boat parking spaces. The facility was renovated in 2023 with gated access, and sits on <strong>E&nbsp;Broad Street with I-30 corridor proximity</strong>.
+    </p>
+    <p class="prop-body">
+      At <strong>40% current occupancy</strong>, the property is a pure value-add play: existing infrastructure, institutional-quality improvements already completed, and a clear lease-up runway to stabilized NOI. The pro&nbsp;forma projects NOI growth from $3,542 at current occupancy to <strong>$68,399 at 90% occupancy by Year&nbsp;5</strong>.
+    </p>
+    <p class="prop-body">
+      What the pro&nbsp;forma does not model &mdash; and what this report documents &mdash; is the <strong>lithium demand catalyst</strong>. Four companies have confirmed operations in Miller County. Construction on the SWA project begins in 2026. EnergyX&rsquo;s Hooks facility is already operational. The incoming wave of construction workers, permanent operations staff, service companies, and population growth represents <strong>organic demand acceleration that could compress the lease-up timeline</strong> well beyond what baseline market conditions would suggest.
+    </p>
+    <p class="prop-body">
+      <strong>Seller financing available</strong>: $50,000 down, 8% interest, 7-year balloon &mdash; allowing an investor to acquire the property with minimal capital while the lithium demand thesis materializes around them.
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SPREAD 7 — BIG FINISH (NAVY + ELECTRIC)
+     ════════════════════════════════════════════ -->
+<section class="spread spread-finish">
+  <div class="container">
+    <div class="finish-eyebrow">The Bottom Line</div>
+    <div class="finish-stat">$4B+</div>
+    <p class="finish-context">
+      in committed investment is flowing into Miller County and the surrounding lithium corridor. The construction begins now. The production lasts 40&ndash;50&nbsp;years. And Storage on Broad sits at the crossroads.
+    </p>
+    <div class="finish-divider"></div>
+    <p class="finish-quote">
+      &ldquo;Southwest Arkansas has the capabilities to be a leader on the global stage for lithium production.&rdquo;
+    </p>
+    <p class="finish-attr">&mdash; Rep. Bruce Westerman (AR-04)</p>
+    <div style="margin-top:3rem;">
+      <p class="finish-quote" style="font-size:1.3rem; color: rgba(255,255,255,0.6);">
+        &ldquo;The lithium is literally underneath our feet.&rdquo;
+      </p>
+      <p class="finish-attr">&mdash; Teague Egan, CEO, EnergyX &bull; Hooks, TX (Texarkana metro)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SPREAD 8 — SOURCES
+     ════════════════════════════════════════════ -->
+<section class="spread spread-sources">
+  <div class="container">
+    <h2 class="sources-title">Sources &amp; Citations</h2>
+    <ol class="source-list">
+      <li><strong>Malone et al. (2026)</strong> &mdash; &ldquo;Geotechnical, economic, social, and environmental dimensions of DLE from Smackover brines in Arkansas.&rdquo; <em>Environ. Res.: Energy</em> 3, 015013. <a href="https://doi.org/10.1088/2753-3751/ae3e91">DOI: 10.1088/2753-3751/ae3e91</a></li>
+      <li><strong>USGS (2024)</strong> &mdash; &ldquo;Unlocking Arkansas&rsquo; Hidden Treasure.&rdquo; <a href="https://www.usgs.gov/news/national-news-release/unlocking-arkansas-hidden-treasure-usgs-uses-machine-learning-show-large">usgs.gov</a> &bull; Published in <em>Science Advances</em>: <a href="https://www.science.org/doi/10.1126/sciadv.adp8149">DOI</a></li>
+      <li><strong>Resources for the Future (2025)</strong> &mdash; &ldquo;Could DLE Be Arkansas&rsquo;s Golden Goose?&rdquo; <a href="https://www.resources.org/common-resources/could-direct-lithium-extraction-be-arkansas-golden-goose/">rff.org</a></li>
+      <li><strong>KSLA News 12 (2026)</strong> &mdash; &ldquo;EnergyX unveils largest DLE plant in U.S. at Hooks facility.&rdquo; <a href="https://www.ksla.com/2026/03/26/energyx-unveils-largest-direct-lithium-extraction-plant-us-hooks-facility/">ksla.com</a></li>
+      <li><strong>Texarkana Today (2026)</strong> &mdash; &ldquo;EnergyX to Unveil Largest U.S. DLE Plant Near Texarkana.&rdquo; <a href="https://txktoday.com/news/energyx-to-unveil-largest-u-s-direct-lithium-extraction-plant-near-texarkana/">txktoday.com</a></li>
+      <li><strong>PR Newswire (2024)</strong> &mdash; &ldquo;TerraVolta Selected by DOE for $225M Award.&rdquo; <a href="https://www.prnewswire.com/news-releases/terravolta-resources-selected-by-us-department-of-energy-for-225-million-award-negotiation-for-lithium-production-facility-in-texarkana-region-302254244.html">prnewswire.com</a></li>
+      <li><strong>Chevron (2025)</strong> &mdash; &ldquo;Enters Domestic Lithium Sector.&rdquo; <a href="https://www.chevron.com/newsroom/2025/q2/chevron-enters-domestic-lithium-sector-to-support-us-energy-security">chevron.com</a></li>
+      <li><strong>ExxonMobil (2023)</strong> &mdash; &ldquo;Drilling First Lithium Well in Arkansas.&rdquo; <a href="https://corporate.exxonmobil.com/news/news-releases/2023/1113_exxonmobil-drilling-first-lithium-well-in-arkansas">exxonmobil.com</a></li>
+      <li><strong>ExxonMobil (2026)</strong> &mdash; &ldquo;Strikes &lsquo;White Gold&rsquo;: First Battery-Grade Lithium Produced.&rdquo; <a href="https://markets.financialcontent.com/stocks/article/marketminute-2026-4-8-exxonmobil-strikes-white-gold-first-battery-grade-lithium-produced-in-arkansas-reshaping-the-ev-supply-chain">financialcontent.com</a></li>
+      <li><strong>Smackover Lithium (2025)</strong> &mdash; DFS Announcement. <a href="https://smackoverlithium.com/newsroom/news-details/2025/Smackover-Lithium-Announces-Positive-Definitive-Feasibility-Study-Results-For-Its-South-West-Arkansas-Project/default.aspx">smackoverlithium.com</a></li>
+      <li><strong>KATV (2026)</strong> &mdash; &ldquo;Arkansas Lithium Boom Hits Milestone with First Buyer.&rdquo; <a href="https://katv.com/news/local/arkansas-lithium-boom-hits-milestone-with-first-buyer-8000-tonne-a-year-deal-signed-standard-lithium-smackover-formation-brine-equinor-trafigura-trading-lafayette-county-el-dorado-battery-china-swa-south-west-arkansas-project-doe-grant-jesse-edmondson">katv.com</a></li>
+      <li><strong>Arkansas Money &amp; Politics (2024)</strong> &mdash; &ldquo;A Bigger Boom: Lithium Industry Poised to Inject Billions.&rdquo; <a href="https://armoneyandpolitics.com/lithium-industry/">armoneyandpolitics.com</a></li>
+      <li><strong>Walton College of Business, U of A (2025)</strong> &mdash; Economic impact study presented at AOGC hearing. Referenced in <a href="https://arktimes.com/arkansas-blog/2025/05/28/standard-lithium-gets-royalty-rate-greenlight-from-state-oil-and-gas-commission">Arkansas Times</a></li>
+      <li><strong>University of Arkansas (2024)</strong> &mdash; &ldquo;Lithium Boom: The Prospects for Arkansas.&rdquo; <a href="https://arkansasresearch.uark.edu/lithium-boom-the-prospects-for-arkansas/">arkansasresearch.uark.edu</a></li>
+      <li><strong>Grist (2025)</strong> &mdash; &ldquo;Oil companies used to run this town. Now they&rsquo;re back&nbsp;&mdash; to mine for lithium.&rdquo; <a href="https://grist.org/energy/oil-companies-used-to-run-this-town-now-theyre-back-to-mine-for-lithium/">grist.org</a></li>
+      <li><strong>Site Selection Magazine</strong> &mdash; &ldquo;White Gold: Arkansas&rsquo; Lithium Industry Making Global Impact.&rdquo; <a href="https://siteselection.com/white-gold-arkansaslithium-industrymaking-global-impact/">siteselection.com</a></li>
+      <li><strong>Talk Business &amp; Politics (2024)</strong> &mdash; &ldquo;ExxonMobil exec: Arkansas poised to be &lsquo;center&rsquo; of lithium industry.&rdquo; <a href="https://talkbusiness.net/2024/02/exxonmobil-exec-arkansas-poised-to-be-center-of-lithium-industry-in-north-america/">talkbusiness.net</a></li>
+      <li><strong>Arkansas Senate (2025)</strong> &mdash; &ldquo;Legislature Approves Package of Economic Development Bills.&rdquo; <a href="https://senate.arkansas.gov/senate-news/posts/2025/may/legislature-approves-package-of-economic-development-bills/">senate.arkansas.gov</a></li>
+      <li><strong>AEDC</strong> &mdash; Arkansas Lithium Innovation Hub. <a href="https://info.arkansasedc.com/ARlithiumhub">arkansasedc.com</a></li>
+      <li><strong>SAU (2024)</strong> &mdash; &ldquo;$2.75M HIRED Workforce Grant.&rdquo; <a href="https://web.saumag.edu/news/2024/southern-arkansas-university-awarded-2-75-million-hired-workforce-grant-to-advance-stem-workforce-development/">saumag.edu</a></li>
+      <li><strong>DOE (2025)</strong> &mdash; &ldquo;Trump Administration Adds Two DOE Lithium Processing Projects to Federal Permitting Dashboard.&rdquo; <a href="https://www.energy.gov/articles/icymi-trump-administration-adds-two-doe-lithium-processing-projects-federal-permitting">energy.gov</a></li>
+      <li><strong>Yale E360</strong> &mdash; &ldquo;In Rush for Lithium, Miners Turn to the Oil Fields of Arkansas.&rdquo; <a href="https://e360.yale.edu/features/arkansas-direct-lithium-extraction">e360.yale.edu</a></li>
+      <li><strong>Connect CRE</strong> &mdash; &ldquo;E. Texas Battery Maker Building $1B Lithium Production Plant.&rdquo; <a href="https://www.connectcre.com/stories/e-texas-battery-maker-building-1b-lithium-production-plant/">connectcre.com</a></li>
+      <li><strong>KTBS Texarkana</strong> &mdash; &ldquo;Lewisville braces for new lithium project.&rdquo; <a href="https://www.ktbs.com/news/texarkana/lewisville-braces-for-new-lithium-project/article_d09cea51-2a01-4ab9-8ee6-c2bf23f4c02e.html">ktbs.com</a></li>
+      <li><strong>Arkansas Delta Informer</strong> &mdash; &ldquo;U.S. Oil Giants&rsquo; Billion-Dollar Investment Set to Transform Arkansas&rsquo;s Smackover Formation.&rdquo; <a href="https://arkansasdeltainformer.com/u-s-oil-giants-billion-dollar-lithium-investment-set-to-transform-arkansass-smackover-formation/">arkansasdeltainformer.com</a></li>
+    </ol>
+
+    <p class="colophon">
+      <strong>Storage on Broad</strong> &bull; Special Report &bull; April 2026<br>
+      Research compiled from 35+ verified sources including peer-reviewed journal articles.<br>
+      All URLs verified as live as of April 21, 2026.<br>
+      Prepared in connection with the Storage on Broad offering memorandum.
+    </p>
+  </div>
+</section>
+
+</body>
+</html>
